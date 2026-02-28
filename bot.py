@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
-DATABASE_URL = os.environ.get("DATABASE_URL", "")
+DATABASE_URL = os.environ["DATABASE_URL"]
 MY_GROUP = "3-52"
 MAX_ABSENCES = 36
 SCHEDULE_SITE_URL = "https://economy.bsu.by/studentam/dnevnaya-forma-obucheniya/raspisanie-zanyatiy/"
@@ -35,7 +35,10 @@ SCHEDULE_SITE_URL = "https://economy.bsu.by/studentam/dnevnaya-forma-obucheniya/
 # ─────────────────────────────────────────────
 
 def get_conn():
-    return psycopg2.connect(DATABASE_URL)
+    return psycopg2.connect(
+        DATABASE_URL,
+        sslmode="require"
+    )
 
 def init_db():
     conn = get_conn()
