@@ -1,0 +1,6 @@
+python-telegram-bot[job-queue]==21.6
+requests
+beautifulsoup4
+openpyxl
+urllib3
+psycopg2-binary
