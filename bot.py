@@ -427,8 +427,7 @@ async def cmd_today(update: Update, context: ContextTypes.DEFAULT_TYPE):
         text += f"🕐 *{time}* — {ltype}\n"
         text += f"   📚 {subject}\n"
         if teacher:
-            text += f"   👤 {teacher}\n"
-        text += "\n"    
+            text += f"   👤 {teacher}\n"    
         if room:
             text += f"   🚪 ауд. {room}\n"
         text += "\n"
